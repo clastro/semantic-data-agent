@@ -1,0 +1,112 @@
+{
+  "active_users_dip_mid_may": {
+    "checks": {
+      "definition": "not_checked",
+      "load": "refutes",
+      "other_cases": "not_checked",
+      "segment": "not_checked",
+      "simpler_explanation": "not_checked",
+      "trend": "survives"
+    },
+    "path": [],
+    "stop_reason": "restatement",
+    "verdict": "refuted"
+  },
+  "active_users_ios_may": {
+    "blocked": false,
+    "findings": [],
+    "rows": [
+      {
+        "active_users": 697.0
+      }
+    ]
+  },
+  "draft_metric_is_refused": {
+    "blocked": true,
+    "findings": [
+      "draft_metric"
+    ],
+    "rows": []
+  },
+  "expected_conversions_june_by_platform": {
+    "blocked": false,
+    "findings": [
+      "prediction"
+    ],
+    "rows": [
+      {
+        "expected_conversions": 26.776,
+        "user__platform": "android"
+      },
+      {
+        "expected_conversions": 39.837,
+        "user__platform": "ios"
+      },
+      {
+        "expected_conversions": 130.744,
+        "user__platform": "web"
+      }
+    ]
+  },
+  "refund_rate_by_plan_may": {
+    "blocked": false,
+    "findings": [],
+    "rows": [
+      {
+        "order__plan": "annual",
+        "orders": 95.0,
+        "refund_rate": 0.105,
+        "refunded_orders": 10.0
+      },
+      {
+        "order__plan": "monthly",
+        "orders": 264.0,
+        "refund_rate": 0.083,
+        "refunded_orders": 22.0
+      }
+    ]
+  },
+  "revenue_by_month_q2": {
+    "blocked": false,
+    "findings": [],
+    "rows": [
+      {
+        "metric_time__month": "2025-04-01",
+        "revenue": 7086.0
+      },
+      {
+        "metric_time__month": "2025-05-01",
+        "revenue": 9318.0
+      },
+      {
+        "metric_time__month": "2025-06-01",
+        "revenue": 7227.0
+      }
+    ]
+  },
+  "signup_drop_june": {
+    "checks": {
+      "definition": "not_checked",
+      "load": "survives",
+      "other_cases": "not_checked",
+      "segment": "not_checked",
+      "simpler_explanation": "not_checked",
+      "trend": "survives"
+    },
+    "path": [
+      "user__country = KR",
+      "user__platform = ios"
+    ],
+    "stop_reason": "explained",
+    "verdict": "likely"
+  },
+  "signups_june": {
+    "blocked": false,
+    "findings": [],
+    "rows": [
+      {
+        "signups": 1750.0
+      }
+    ]
+  }
+}

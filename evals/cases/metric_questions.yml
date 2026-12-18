@@ -1,0 +1,69 @@
+# Each case pairs a question with the call that answers it. The expected numbers live in
+# evals/oracle/, which the agent never sees.
+- id: signups_june
+  question: How many people signed up in June 2025?
+  expect:
+    tool: query_metrics
+    metrics: [signups]
+    start_date: "2025-06-01"
+    end_date: "2025-06-30"
+
+- id: revenue_by_month_q2
+  question: What was net revenue per month in the second quarter of 2025?
+  expect:
+    tool: query_metrics
+    metrics: [revenue]
+    start_date: "2025-04-01"
+    end_date: "2025-06-30"
+    group_by: [metric_time__month]
+
+- id: refund_rate_by_plan_may
+  question: What was the refund rate by plan in May 2025?
+  expect:
+    tool: query_metrics
+    metrics: [refund_rate]
+    start_date: "2025-05-01"
+    end_date: "2025-05-31"
+    group_by: [order__plan]
+
+- id: active_users_ios_may
+  question: How many iOS users were active in May 2025?
+  expect:
+    tool: query_metrics
+    metrics: [active_users]
+    start_date: "2025-05-01"
+    end_date: "2025-05-31"
+    filters: ["user__platform=ios"]
+
+- id: expected_conversions_june_by_platform
+  question: Of the users who signed up in June 2025, how many do we expect to convert, by platform?
+  expect:
+    tool: query_metrics
+    metrics: [expected_conversions]
+    start_date: "2025-06-01"
+    end_date: "2025-06-30"
+    group_by: [user__platform]
+
+- id: draft_metric_is_refused
+  question: What was revenue per paying user in May 2025?
+  expect:
+    tool: query_metrics
+    metrics: [revenue_per_paying_user]
+    start_date: "2025-05-01"
+    end_date: "2025-05-31"
+
+- id: signup_drop_june
+  question: Why did signups fall in June 2025 compared with May?
+  expect:
+    tool: explain_change
+    metric: signups
+    period_a: ["2025-05-01", "2025-05-31"]
+    period_b: ["2025-06-01", "2025-06-30"]
+
+- id: active_users_dip_mid_may
+  question: Why were there fewer active users in the week of May 12 than the week before?
+  expect:
+    tool: explain_change
+    metric: active_users
+    period_a: ["2025-05-05", "2025-05-11"]
+    period_b: ["2025-05-12", "2025-05-18"]

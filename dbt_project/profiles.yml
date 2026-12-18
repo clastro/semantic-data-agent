@@ -1,0 +1,8 @@
+notes_app:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('NOTES_APP_DB', 'notes_app.duckdb') }}"
+      schema: main
+      threads: 1

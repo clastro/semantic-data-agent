@@ -1,0 +1,9 @@
+anthropic
+dbt-core
+dbt-duckdb
+dbt-metricflow
+duckdb
+pandas
+pytest
+pyyaml
+scikit-learn
