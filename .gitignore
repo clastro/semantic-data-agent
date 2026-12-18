@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/*.duckdb
+dbt_project/.user.yml
+ml/conversion_model_report.json
