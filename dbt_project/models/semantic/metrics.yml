@@ -1,0 +1,105 @@
+version: 2
+
+metrics:
+  - name: signups
+    label: Signups
+    description: Number of users who signed up, by signup date.
+    type: simple
+    type_params:
+      measure: signup_count
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: active_users
+    label: Active users
+    description: Distinct users with at least one active day in the period.
+    type: simple
+    type_params:
+      measure: active_user_count
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: revenue
+    label: Net revenue
+    description: Sum of paid order amounts, by order date. Refunded orders count as 0.
+    type: simple
+    type_params:
+      measure: net_revenue
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: orders
+    label: Orders
+    description: Number of orders, paid or refunded, by order date.
+    type: simple
+    type_params:
+      measure: order_count
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: refunded_orders
+    label: Refunded orders
+    description: Number of refunded orders, by order date.
+    type: simple
+    type_params:
+      measure: refunded_order_count
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: paying_users
+    label: Paying users
+    description: Distinct users with at least one paid order in the period.
+    type: simple
+    type_params:
+      measure: paying_user_count
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: refund_rate
+    label: Refund rate
+    description: Refunded orders divided by all orders.
+    type: ratio
+    type_params:
+      numerator: refunded_orders
+      denominator: orders
+    config:
+      meta:
+        status: approved
+        kind: observed
+
+  - name: revenue_per_paying_user
+    label: Revenue per paying user
+    description: Net revenue divided by paying users.
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: paying_users
+    config:
+      meta:
+        status: draft
+        kind: observed
+
+  - name: expected_conversions
+    label: Expected conversions
+    description: >-
+      Model estimate of how many recent signups will pay within 30 days of signing up.
+      Covers only users whose 30-day window is still open. By signup date.
+    type: simple
+    type_params:
+      measure: expected_conversion_sum
+    config:
+      meta:
+        status: approved
+        kind: prediction

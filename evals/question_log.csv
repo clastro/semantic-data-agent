@@ -1,0 +1,15 @@
+asked_at,asker,intent,answered_by
+2025-06-02,ana,signups_by_platform,metric
+2025-06-02,ben,trial_to_paid_by_signup_week,adhoc_sql
+2025-06-03,ana,revenue_by_month,metric
+2025-06-04,cho,trial_to_paid_by_signup_week,adhoc_sql
+2025-06-05,dev,days_from_signup_to_first_order,adhoc_sql
+2025-06-09,ben,refund_rate_by_plan,metric
+2025-06-10,ana,trial_to_paid_by_signup_week,adhoc_sql
+2025-06-11,cho,users_active_on_two_platforms,adhoc_sql
+2025-06-12,dev,days_from_signup_to_first_order,adhoc_sql
+2025-06-16,eli,trial_to_paid_by_signup_week,adhoc_sql
+2025-06-17,dev,days_from_signup_to_first_order,adhoc_sql
+2025-06-18,ana,active_users_by_country,metric
+2025-06-23,dev,days_from_signup_to_first_order,adhoc_sql
+2025-06-24,ben,revenue_by_month,metric

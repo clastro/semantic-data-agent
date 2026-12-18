@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: One row per user.
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+  - name: fct_orders
+    description: One row per order. net_amount is 0 for refunded orders.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["paid", "refunded"]
+  - name: fct_activity
+    description: One row per user per active day.
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+  - name: metricflow_time_spine
+    description: One row per day. MetricFlow uses it to fill time ranges.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day

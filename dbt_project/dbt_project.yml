@@ -1,0 +1,20 @@
+name: notes_app
+version: "1.0.0"
+profile: notes_app
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  notes_app:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  notes_app:
+    +column_types:
+      signed_up_at: date
+      ordered_at: date
+      event_date: date

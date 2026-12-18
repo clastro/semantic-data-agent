@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: ml
+    schema: main
+    description: Tables written by the model training job, outside dbt.
+    tables:
+      - name: ml_conversion_scores
+        description: One row per scored user. Written by ml/train_conversion_model.py.

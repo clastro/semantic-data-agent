@@ -1,0 +1,105 @@
+version: 2
+
+semantic_models:
+  - name: users
+    description: Signed-up users.
+    model: ref('dim_users')
+    defaults:
+      agg_time_dimension: signed_up_at
+    entities:
+      - name: user
+        type: primary
+        expr: user_id
+    dimensions:
+      - name: signed_up_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: country
+        type: categorical
+      - name: platform
+        type: categorical
+    measures:
+      - name: signup_count
+        agg: count
+        expr: user_id
+
+  - name: orders
+    description: Subscription orders.
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: ordered_at
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: user
+        type: foreign
+        expr: user_id
+    dimensions:
+      - name: ordered_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: plan
+        type: categorical
+      - name: status
+        type: categorical
+    measures:
+      - name: net_revenue
+        agg: sum
+        expr: net_amount
+      - name: order_count
+        agg: count
+        expr: order_id
+      - name: refunded_order_count
+        agg: sum
+        expr: case when status = 'refunded' then 1 else 0 end
+      - name: paying_user_count
+        agg: count_distinct
+        expr: paying_user_id
+
+  - name: activity
+    description: Daily user activity.
+    model: ref('fct_activity')
+    defaults:
+      agg_time_dimension: event_date
+    entities:
+      - name: activity_event
+        type: primary
+        expr: event_id
+      - name: user
+        type: foreign
+        expr: user_id
+    dimensions:
+      - name: event_date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: active_user_count
+        agg: count_distinct
+        expr: user_id
+
+  - name: conversion_scores
+    description: Conversion model scores for users whose 30-day window is still open.
+    model: ref('fct_conversion_scores')
+    defaults:
+      agg_time_dimension: scored_signup_date
+    entities:
+      - name: conversion_score
+        type: primary
+        expr: user_id
+      - name: user
+        type: foreign
+        expr: user_id
+    dimensions:
+      - name: scored_signup_date
+        type: time
+        expr: signed_up_at
+        type_params:
+          time_granularity: day
+    measures:
+      - name: expected_conversion_sum
+        agg: sum
+        expr: conversion_score
